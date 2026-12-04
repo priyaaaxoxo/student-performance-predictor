@@ -8,6 +8,14 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
+# ---------- YOUR DETAILS (edit these) ----------
+GITHUB_USER = "priyaaaxoxo"
+GITHUB_URL = f"https://github.com/{GITHUB_USER}"
+REPO_URL = f"{GITHUB_URL}/student-performance-predictor"
+LINKEDIN_URL = ""                       # paste your LinkedIn profile link here (leave "" to hide it)
+EMAIL = "priyaasmani627@gmail.com"      # set to "" to hide it
+RESUME_FILE = "Resume.pdf"              # upload this file to GitHub next to app.py
+
 st.set_page_config(page_title="Student Performance Predictor", page_icon="🎓", layout="wide")
 
 # ---------- STYLE (pastel notebook look) ----------
@@ -149,8 +157,27 @@ div[class*="st-key-card_"]:hover { transform: translateY(-4px); }
 .gain { background:#37b36b; color:#fff; border-radius:999px; padding:2px 12px; font-weight:600; margin-left:8px; font-family:'Fredoka',sans-serif; }
 .tip.boost { background:#d3f9d8; border-left-color:#37b36b; }
 .tip.note { background:#e7f1ff; border-left-color:#3d8bd9; }
+/* ---- keep text dark even if the viewer uses dark mode ---- */
+.stApp { color: #2d2a32; }
+[data-testid="stWidgetLabel"] p, [data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"] p,
+.stRadio label p, .stCheckbox label p { color: #2d2a32; }
+[data-testid="stButton"] button p { color: #ffffff !important; }
+.hero p { color: #3b3a55; }
+/* ---- about / footer ---- */
+.about { background:#fff; border:2px solid #d6e8fa; border-radius:22px; box-shadow:0 5px 0 #d6e8fa; padding:1.2rem 1.5rem; margin-top:2rem; animation: fadeUp .6s ease-out both; }
+.about-title { font-family:'Fredoka',sans-serif; font-weight:600; font-size:1.3rem; color:#ff6fa5; margin-bottom:.3rem; }
+.about p { margin:.2rem 0 .6rem 0; color:#2d2a32; }
+a.pill-link { display:inline-block; background:#fff; border:2px solid #2d2a32; border-radius:999px; padding:8px 20px; margin:6px 10px 0 0;
+  font-family:'Fredoka',sans-serif; font-weight:600; color:#2d2a32 !important; text-decoration:none !important; box-shadow:3px 3px 0 #2d2a32; transition:all .15s; }
+a.pill-link:hover { background:#ffd6e7; transform:translate(2px,2px); box-shadow:1px 1px 0 #2d2a32; }
+[data-testid="stDownloadButton"] button { background:#ffd48a; border:2px solid #2d2a32; border-radius:999px; padding:8px 22px;
+  box-shadow:3px 3px 0 #2d2a32; margin-top:10px; }
+[data-testid="stDownloadButton"] button p { color:#2d2a32 !important; font-family:'Fredoka',sans-serif; font-weight:600; font-size:1.05rem; }
+[data-testid="stDownloadButton"] button:hover { background:#ffc85c; border-color:#2d2a32; }
 </style>
 """, unsafe_allow_html=True)
+
+
 
 
 
@@ -360,3 +387,21 @@ if page == PAGES[2]:
         with st.container(border=True, key="card_5"):
             st.image("images/06_confusion_matrix.png", width=420)
     st.caption("Built by Priya Asmaniwala · Python · scikit-learn · Streamlit")
+
+
+# ---------- ABOUT THE CREATOR (shown on every page) ----------
+links = [("🐙 GitHub", GITHUB_URL), ("💻 Source code", REPO_URL)]
+if LINKEDIN_URL:
+    links.append(("💼 LinkedIn", LINKEDIN_URL))
+if EMAIL:
+    links.append(("✉️ Email", f"mailto:{EMAIL}"))
+pills = "".join(f'<a class="pill-link" href="{u}" target="_blank">{t}</a>' for t, u in links)
+st.markdown(
+    '<div class="about"><div class="about-title">👩‍💻 About the creator</div>'
+    '<p><b>Priya Asmaniwala</b> · Creative Designer &amp; AI Student<br>'
+    'B.Sc. Artificial Intelligence &amp; Data Science · Surat, Gujarat, India</p>'
+    f'<div>{pills}</div></div>', unsafe_allow_html=True)
+if os.path.exists(RESUME_FILE):
+    with open(RESUME_FILE, "rb") as f:
+        st.download_button("📄 Download my resume", f, file_name="Priya_Asmaniwala_Resume.pdf",
+                           mime="application/pdf")
